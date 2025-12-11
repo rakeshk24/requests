@@ -588,7 +588,7 @@ class HTTPAdapter(BaseAdapter):
         return headers
 
     def send(
-        self, request, stream=False, timeout=None, verify=True, cert=None, proxies=None
+        self, request, stream=False, timeout=None, verify=True, cert=None, proxies=None, log_response=False #New Param
     ):
         """Sends PreparedRequest object. Returns Response object.
 
@@ -693,4 +693,9 @@ class HTTPAdapter(BaseAdapter):
             else:
                 raise
 
-        return self.build_response(request, resp)
+        response = self.build_response(request, resp)
+
+        if log_response:
+            print(f"[HTTPAdapter] {request.method} {response.url} -> {response.status_code}")
+        
+        return response
